@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Форма обратной связи учебного сайта о студенте ВШЭ">
+    <title>Обратная связь — Я студент ВШЭ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Я — студент ВШЭ</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="feedback.html">Обратная связь</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Форма обратной связи</h2>
+        <p>Заполните форму, чтобы оставить отзыв о сайте или рассказать о себе.</p>
+
+        <form action="feedback.html" method="get">
+            <fieldset>
+                <legend>Основная информация</legend>
+
+                <p>
+                    <label for="name">Ваше имя:</label><br>
+                    <input type="text" id="name" name="name" placeholder="Введите имя" required>
+                </p>
+
+                <p>
+                    <label for="email">Электронная почта:</label><br>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                </p>
+
+                <p>
+                    <label for="phone">Телефон:</label><br>
+                    <input type="tel" id="phone" name="phone" placeholder="+7">
+                </p>
+
+                <p>
+                    <label for="direction">Ваше направление:</label><br>
+                    <input type="text" id="direction" name="direction" list="directions" placeholder="Выберите или введите направление">
+                    <datalist id="directions">
+                        <option value="Экономика">
+                        <option value="Менеджмент">
+                        <option value="Программная инженерия">
+                    </datalist>
+                </p>
+
+                <p>
+                    <label for="course">На каком вы курсе?</label><br>
+                    <select id="course" name="course">
+                        <optgroup label="Бакалавриат">
+                            <option value="1">Первый курс</option>
+                            <option value="2">Второй курс</option>
+                            <option value="3">Третий курс</option>
+                            <option value="4">Четвёртый курс</option>
+                        </optgroup>
+                    </select>
+                </p>
+
+                <p>Форма обучения:</p>
+                <p>
+                    <input type="radio" id="fulltime" name="study" value="очная">
+                    <label for="fulltime">Очная</label><br>
+                    <input type="radio" id="parttime" name="study" value="заочная">
+                    <label for="parttime">Заочная</label>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Ваши интересы</legend>
+
+                <p>Что вам интересно?</p>
+                <p>
+                    <input type="checkbox" id="study" name="interest" value="учёба">
+                    <label for="study">Учёба</label><br>
+                    <input type="checkbox" id="projects" name="interest" value="проекты">
+                    <label for="projects">Студенческие проекты</label><br>
+                    <input type="checkbox" id="events" name="interest" value="мероприятия">
+                    <label for="events">Мероприятия</label>
+                </p>
+
+                <p>
+                    <label for="date">Дата заполнения:</label><br>
+                    <input type="date" id="date" name="date">
+                </p>
+
+                <p>
+                    <label for="message">Ваш отзыв или сообщение:</label><br>
+                    <textarea id="message" name="message" rows="5" cols="40"
+                              placeholder="Напишите сообщение"></textarea>
+                </p>
+            </fieldset>
+
+            <p><output>После заполнения нажмите «Отправить».</output></p>
+
+            <p>
+                <button type="submit">Отправить</button>
+                <input type="reset" value="Очистить форму">
+            </p>
+        </form>
+
+        <p>
+            Это учебная форма. На статическом сайте GitHub Pages ответы не сохраняются
+            и не отправляются владельцу сайта.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>Учебный сайт «Я — студент ВШЭ»</p>
+    <p><a href="index.html">Вернуться на главную страницу</a></p>
+</footer>
+
+</body>
+</html>
