@@ -3,13 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="Учебная страница о студенческой жизни в НИУ ВШЭ">
-    <title>Я - студент ВШЭ</title>
+    <title>Я — студент ВШЭ</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-intro {
+            background-color: #eaf1f7;
+            padding: 12px;
+        }
+
+        #student-quote {
+            border-left: 4px solid #003b70;
+            padding-left: 10px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>Я - студент ВШЭ</h1>
+<header class="page-header" id="top" style="background-color: #003b70;">
+    <h1 id="page-title" style="font-size: 30px;">Я — студент ВШЭ</h1>
+    <span class="student-label">Моя студенческая жизнь</span>
     <nav>
         <ul>
             <li><a href="index.html">Главная</a></li>
@@ -18,17 +31,22 @@
     </nav>
 </header>
 
-<main>
-    <section>
-        <article>
+<main id="main-content">
+    <section class="page-intro">
+        <article class="intro-article">
             <h2>Немного обо мне</h2>
-            <p>
-                Привет! Меня зовут <span class="term">Ульяна</span>.
+            <figure class="student-photo">
+                <img src="https://www.hse.ru/data/2019/11/26/1518508888/20150825_0380.jpg"
+                     alt="Здание Высшей школы экономики">
+                <figcaption style="font-size: 13px;">Здание Высшей школы экономики</figcaption>
+            </figure>
+            <p style="font-size: 17px;">
+                Привет! Меня зовут <span class="term" style="background-color: lightblue;">[Ваше имя]</span>.
                 Я студент <abbr title="Национальный исследовательский университет">НИУ</abbr> ВШЭ.
             </p>
             <p>
-                Я учусь на направлении <span class="verb">Прикладная математика</span>.
-                Для меня университет - это место, где можно получать новые знания,
+                Я учусь на направлении <span class="verb">[название направления]</span>.
+                Для меня университет — это место, где можно получать новые знания,
                 знакомиться с интересными людьми и пробовать себя в разных проектах.
             </p>
             <p>
@@ -36,34 +54,51 @@
                 работать над учебными заданиями и обсуждать идеи с однокурсниками.
             </p>
         </article>
-
-        <figure>
-            <img src="https://www.hse.ru/data/2019/11/26/1518508888/20150825_0380.jpg"
-                 alt="Здание Высшей школы экономики">
-            <figcaption>Здание Высшей школы экономики. Фото с сайта НИУ ВШЭ.</figcaption>
-        </figure>
     </section>
 
     <hr>
 
     <section>
         <h2>Моя студенческая жизнь</h2>
-        <article>
-            <h3>Что входит в учёбу</h3>
-            <ul>
-                <li>Посещение лекций и семинаров</li>
-                <li>Выполнение практических заданий</li>
-                <li>Подготовка к зачётам и экзаменам</li>
-                <li>Работа над проектами</li>
-            </ul>
-            <p>Мои основные задачи по учёбе:</p>
-            <ol>
-                <li>Посетить занятия</li>
-                <li>Выполнить задания</li>
-                <li>Подготовиться к следующему учебному дню</li>
-            </ol>
-        </article>
+        <div class="study-flex">
+            <article class="study-block">
+                <h3>Что входит в учёбу</h3>
+                <ul class="study-list">
+                    <li>Посещение лекций и семинаров</li>
+                    <li>Выполнение практических заданий</li>
+                    <li>Подготовка к зачётам и экзаменам</li>
+                    <li>Работа над проектами</li>
+                </ul>
+                <p>Мои основные задачи по учёбе:</p>
+                <ol>
+                    <li>Посетить занятия</li>
+                    <li>Выполнить задания</li>
+                    <li>Подготовиться к следующему учебному дню</li>
+                </ol>
+            </article>
 
+            <article class="study-block">
+                <h3>Мой обычный учебный день</h3>
+                <table>
+                    <caption>Пример расписания</caption>
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Занятие</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>09:30</td><td>Лекция</td></tr>
+                        <tr><td>11:10</td><td>Семинар</td></tr>
+                        <tr><td>13:00</td><td>Самостоятельная работа</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="2">Расписание может меняться</td></tr>
+                    </tfoot>
+                </table>
+            </article>
+        </div>
+    </section>
 
     <section>
         <h2>Несколько фактов обо мне</h2>
@@ -71,17 +106,17 @@
             <dt>Университет</dt>
             <dd>НИУ ВШЭ</dd>
             <dt>Курс</dt>
-            <dd><data value="бакалавриат">Бакалавриат</data>, 4 курс</dd>
+            <dd>Бакалавриат, [ваш курс]</dd>
             <dt>Любимое занятие</dt>
-            <dd>Узнавать что-то новое</dd>
+            <dd>[Напишите, что вам нравится]</dd>
         </dl>
         <p>
-            Мой принцип - <em>не бояться сложных задач</em> и постепенно двигаться к цели.
+            Мой принцип — <em>не бояться сложных задач</em> и постепенно двигаться к цели.
             <mark>Каждый учебный день чему-нибудь учит.</mark>
         </p>
-        <aside>
+        <aside class="quote-box">
             <h3>Мой девиз</h3>
-            <blockquote>
+            <blockquote id="student-quote">
                 Учиться, пробовать новое и не останавливаться на достигнутом.
             </blockquote>
         </aside>
@@ -104,18 +139,20 @@
             Формула воды — H<sub>2</sub>O, а это пример сноски<sup>1</sup>.
             Также можно привести короткую цитату: <q>Знание — сила.</q>
         </p>
-        <pre><code>&lt;h1&gt;Я - студент ВШЭ&lt;/h1&gt;</code></pre>
+        <pre><code>&lt;h1&gt;Я — студент ВШЭ&lt;/h1&gt;</code></pre>
         <p>
-            Дата создания этой страницы: <time datetime="2026-12-10">9 декабря 2026 года</time>.
+            Дата создания этой страницы: <time datetime="2026-12-11">11 декабря 2026 года</time>.
         </p>
     </section>
 </main>
 
 <footer id="footer">
-    <p>Учебный сайт «Я - студент ВШЭ»</p>
+    <p>Учебный сайт «Я — студент ВШЭ»</p>
     <address>НИУ ВШЭ</address>
     <p><a href="feedback.html">Оставить отзыв</a></p>
 </footer>
+
+<a class="top-link" href="#top">Наверх</a>
 
 </body>
 </html>
