@@ -5,11 +5,23 @@
     <meta name="description" content="Форма обратной связи учебного сайта о студенте ВШЭ">
     <title>Обратная связь — Я студент ВШЭ</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .feedback-description {
+            font-style: italic;
+            color: #444444;
+        }
+
+        #feedback-form {
+            max-width: 750px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>Я — студент ВШЭ</h1>
+<header class="page-header" id="top" style="background-color: #003b70;">
+    <h1 id="page-title">Я — студент ВШЭ</h1>
+    <span class="student-label">Моя студенческая жизнь</span>
     <nav>
         <ul>
             <li><a href="index.html">Главная</a></li>
@@ -18,33 +30,35 @@
     </nav>
 </header>
 
-<main>
-    <section>
-        <h2>Форма обратной связи</h2>
-        <p>Заполните форму, чтобы оставить отзыв о сайте или рассказать о себе.</p>
+<main id="main-content">
+    <section class="form-section">
+        <h2 style="color: #003b70;">Форма обратной связи</h2>
+        <p class="feedback-description" style="font-size: 17px;">
+            Заполните форму, чтобы оставить отзыв о сайте или рассказать о себе.
+        </p>
 
-        <form action="feedback.html" method="get">
+        <form id="feedback-form" class="form-box" action="feedback.html" method="get">
             <fieldset>
                 <legend>Основная информация</legend>
 
-                <p>
-                    <label for="name">Ваше имя:</label><br>
+                <p class="form-row">
+                    <label for="name">Ваше имя:</label>
                     <input type="text" id="name" name="name" placeholder="Введите имя" required>
                 </p>
 
-                <p>
-                    <label for="email">Электронная почта:</label><br>
+                <p class="form-row">
+                    <label for="email">Электронная почта:</label>
                     <input type="email" id="email" name="email" placeholder="name@example.com" required>
                 </p>
 
-                <p>
-                    <label for="phone">Телефон:</label><br>
+                <p class="form-row">
+                    <label for="phone">Телефон:</label>
                     <input type="tel" id="phone" name="phone" placeholder="+7">
                 </p>
 
-                <p>
-                    <label for="direction">Ваше направление:</label><br>
-                    <input type="text" id="direction" name="direction" list="directions" placeholder="Выберите или введите направление">
+                <p class="form-row">
+                    <label for="direction">Ваше направление:</label>
+                    <input type="text" id="direction" name="direction" list="directions" placeholder="Введите направление">
                     <datalist id="directions">
                         <option value="Экономика">
                         <option value="Менеджмент">
@@ -52,8 +66,8 @@
                     </datalist>
                 </p>
 
-                <p>
-                    <label for="course">На каком вы курсе?</label><br>
+                <p class="form-row">
+                    <label for="course">На каком вы курсе?</label>
                     <select id="course" name="course">
                         <optgroup label="Бакалавриат">
                             <option value="1">Первый курс</option>
@@ -64,59 +78,64 @@
                     </select>
                 </p>
 
-                <p>Форма обучения:</p>
-                <p>
-                    <input type="radio" id="fulltime" name="study" value="очная">
-                    <label for="fulltime">Очная</label><br>
-                    <input type="radio" id="parttime" name="study" value="заочная">
-                    <label for="parttime">Заочная</label>
-                </p>
+                <div class="form-row">
+                    <span>Форма обучения:</span>
+                    <p class="choice-row">
+                        <input type="radio" id="fulltime" name="study" value="очная">
+                        <label for="fulltime">Очная</label>
+                        <input type="radio" id="parttime" name="study" value="заочная">
+                        <label for="parttime">Заочная</label>
+                    </p>
+                </div>
             </fieldset>
 
             <fieldset>
                 <legend>Ваши интересы</legend>
 
-                <p>Что вам интересно?</p>
-                <p>
-                    <input type="checkbox" id="study" name="interest" value="учёба">
-                    <label for="study">Учёба</label><br>
-                    <input type="checkbox" id="projects" name="interest" value="проекты">
-                    <label for="projects">Студенческие проекты</label><br>
-                    <input type="checkbox" id="events" name="interest" value="мероприятия">
-                    <label for="events">Мероприятия</label>
-                </p>
+                <div class="form-row">
+                    <span>Что вам интересно?</span>
+                    <p class="choice-row">
+                        <input type="checkbox" id="study" name="interest" value="учёба">
+                        <label for="study">Учёба</label>
+                        <input type="checkbox" id="projects" name="interest" value="проекты">
+                        <label for="projects">Студенческие проекты</label>
+                        <input type="checkbox" id="events" name="interest" value="мероприятия">
+                        <label for="events">Мероприятия</label>
+                    </p>
+                </div>
 
-                <p>
-                    <label for="date">Дата заполнения:</label><br>
+                <p class="form-row">
+                    <label for="date">Дата заполнения:</label>
                     <input type="date" id="date" name="date">
                 </p>
 
-                <p>
-                    <label for="message">Ваш отзыв или сообщение:</label><br>
-                    <textarea id="message" name="message" rows="5" cols="40"
-                              placeholder="Напишите сообщение"></textarea>
+                <p class="form-row">
+                    <label for="message">Ваш отзыв или сообщение:</label>
+                    <textarea id="message" name="message" rows="5" cols="40" placeholder="Напишите сообщение"></textarea>
                 </p>
             </fieldset>
 
-            <p><output>После заполнения нажмите «Отправить».</output></p>
+            <p class="form-help" style="color: #555555;">После заполнения нажмите «Отправить».</p>
 
-            <p>
+            <p class="form-buttons">
                 <button type="submit">Отправить</button>
                 <input type="reset" value="Очистить форму">
             </p>
         </form>
 
-        <p>
+        <p class="form-help">
             Это учебная форма. На статическом сайте GitHub Pages ответы не сохраняются
             и не отправляются владельцу сайта.
         </p>
     </section>
 </main>
 
-<footer>
+<footer id="footer">
     <p>Учебный сайт «Я — студент ВШЭ»</p>
     <p><a href="index.html">Вернуться на главную страницу</a></p>
 </footer>
+
+<a class="top-link" href="#top">Наверх</a>
 
 </body>
 </html>
